@@ -1,5 +1,5 @@
-// Dandelion hero — Kali Birdsall
-// An interactive, dithered dandelion patch drawn on a <canvas>.
+// Dandelion garden — Kali Birdsall
+// An interactive, dithered dandelion garden drawn on a <canvas>.
 // Move your pointer through it and the seeds break off and drift the way you move.
 // Plain JavaScript, no libraries.
 'use strict';
@@ -74,8 +74,6 @@ class DandelionHero {
       if (this.cv) { this.m.px = (e.clientX - r.left) / r.width * this.cv.width; this.m.py = (e.clientY - r.top) / r.height * this.cv.height; }
       if (this.still) { this.blow(performance.now()); this.draw(performance.now()); }
     };
-    this.mkLetter = (n) => { const sm = n.classList.contains('sm'), hx = (n.style.getPropertyValue('--b') || '#17151F').trim().replace('#', ''), b = hx.length === 6 ? [parseInt(hx.slice(0, 2), 16), parseInt(hx.slice(2, 4), 16), parseInt(hx.slice(4, 6), 16)] : [23, 21, 31]; return { n, a: 0, v: 0, cs: sm ? 2 : 4, base: b }; };
-    this.setName = (el) => { this.nameEl = el; this.letters = el ? Array.from(el.querySelectorAll('.lt')).map(this.mkLetter) : []; };
     this.ptr = { x: -9999, y: -9999, t: 0, vx: 0 };
     this.onLeave = () => { this.m.inside = false; this.m.px = -999; };
     this.reset = () => { this.regrow(); if (this.still) this.draw(performance.now()); };
@@ -83,7 +81,6 @@ class DandelionHero {
   }
 
   mount(root) {
-    this.setName(root.querySelector('[data-name]'));
     this.setSpacer(root.querySelector('[data-spacer]'));
     this.setCanvas(root.querySelector('[data-canvas]'));
     const pad = root.querySelector('[data-pointer]');
@@ -120,18 +117,6 @@ class DandelionHero {
   draw(now) {
     const cv = this.cv; if (!cv) return; const ctx = cv.getContext('2d', { willReadFrequently: true }); if (!ctx) return;
     const W = cv.width, H = cv.height, t = now / 1000, m = this.m, still = this.still, dt = .033;
-    if (!still && this.letters && this.letters.length) {
-      const P0 = this.ptr, fresh = m.inside && P0.t > 0; this.fN = (this.fN || 0) + 1; const refresh = this.fN % 15 === 1;
-      for (const L of this.letters) {
-        if (L.k == null) L.k = 0;
-        let tgt = 0;
-        if (refresh || !L.r) L.r = L.n.getBoundingClientRect();
-        if (fresh) { const r = L.r, cx = r.left + r.width / 2, cy = r.top + r.height / 2, sc = Math.max(.75, r.height / 60 || 1), d = Math.hypot(P0.x - cx, (P0.y - cy) * 1.2); tgt = Math.exp(-(d * d) / (2 * Math.pow(75 * sc, 2))); }
-        L.k += (tgt - L.k) * Math.min(1, dt * (tgt > L.k ? 9 : 3.5));
-        const dr = (L.cs * (.8 - .64 * L.k)).toFixed(2);
-        if (dr !== L.dr) { L.dr = dr; L.n.style.setProperty('--dr', dr + 'px'); const q = Math.min(1, L.k * 2.2); L.n.style.setProperty('--dc', 'rgb(' + Math.round(L.base[0] + (91 - L.base[0]) * q) + ',' + Math.round(L.base[1] + (111 - L.base[1]) * q) + ',' + Math.round(L.base[2] + (245 - L.base[2]) * q) + ')'); }
-      }
-    }
     if (m.ppx > -100 && m.px > -100) m.speed = m.speed * .6 + .4 * Math.hypot(m.px - m.ppx, m.py - m.ppy) / 6; else m.speed *= .6;
     this.mvRaw = (m.ppx > -100 && m.px > -100) ? [(m.px - m.ppx) * (4.6 / 324) / .033, -(m.py - m.ppy) * (4.6 / 324) / .033] : [0, 0];
     m.ppx = m.px; m.ppy = m.py;

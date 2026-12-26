@@ -3,11 +3,14 @@
 html,body{margin:0}
 body{background:#FAFAFA;font-family:Geist,system-ui,sans-serif;color:#17151F;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* Dithered letters: each letter is drawn as a grid of dots. The dots grow and turn blue near the pointer. */
-.lt{display:inline-block;--dr:3.2px;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:radial-gradient(circle,var(--dc,var(--b,#17151F)) var(--dr),transparent calc(var(--dr) + .7px));background-size:4px 4px;background-position:0 0}
-.lt.sm{--dr:1.6px;background-size:2px 2px}
 [data-regrow]:focus-visible{outline:2px solid #5B6FF5;outline-offset:3px}
-.note{max-width:2200px;margin:0 auto;padding:48px clamp(20px,3vw,64px) 64px;border-top:1px solid #E6E6E6;font-size:15px;line-height:1.6;color:#5F5B6B}
+.note{max-width:2200px;margin:0 auto;padding:48px clamp(20px,3vw,64px) 64px;font-size:15px;line-height:1.6;color:#5F5B6B}
 .note p{margin:0;max-width:70ch}
 .note a{color:#5B6FF5;font-weight:500}
-@media (max-width: 1000px){.hero{grid-template-columns:1fr !important}}
+.hero{position:relative;max-width:2200px;margin:0 auto;padding:40px clamp(20px,3vw,64px) 8px}
+.garden{position:relative;z-index:2;width:88%;margin:0 0 0 12.8%;pointer-events:none}
+/* The patch is drawn 36 units (of 540) left of this box, so nudging the box right by that much centres the patch with equal padding on both sides. */
+.spacer{aspect-ratio:540 / 220;transform:translateX(6.6667%)}
+.bar{display:flex;justify-content:flex-end;margin-top:-26px}
+.regrow{pointer-events:auto;font-family:Geist,sans-serif;font-size:14px;color:#5B6FF5;text-decoration:underline;text-underline-offset:4px;background:none;border:0;padding:0 0 0 12px;min-height:44px;cursor:pointer}
+.pad{position:absolute;inset:0;z-index:0;touch-action:none}
